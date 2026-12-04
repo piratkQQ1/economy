@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Экономика Санкт-Петербурга</title>
+
+<script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f5f8;
+    color: #202b3c;
+}
+
+header {
+    background: #172b4d;
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 23px;
+}
+
+header button {
+    background: white;
+    color: #172b4d;
+}
+
+button {
+    border: none;
+    padding: 11px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    background: #2563a6;
+    color: white;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+main {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    background: #203d67;
+    color: white;
+    padding: 40px;
+    border-radius: 14px;
+    margin-bottom: 25px;
+}
+
+.hero h2 {
+    font-size: 30px;
+    margin-top: 0;
+}
+
+.hero p {
+    line-height: 1.7;
+    max-width: 750px;
+    color: #dce7f5;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.stat {
+    background: white;
+    padding: 22px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px #0000000b;
+}
+
+.stat strong {
+    display: block;
+    font-size: 25px;
+    color: #2563a6;
+    margin-bottom: 8px;
+}
+
+h2.section-title {
+    margin-top: 35px;
+}
+
+.sectors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 15px;
+}
+
+.sector {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #3478bd;
+}
+
+.sector h3 {
+    margin-top: 0;
+}
+
+.sector p {
+    color: #697586;
+    line-height: 1.5;
+    font-size: 14px;
+}
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d5dce5;
+    border-radius: 7px;
+    font-size: 14px;
+    background: white;
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.toolbar select {
+    width: 230px;
+}
+
+.companies {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.company {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px #0000000b;
+}
+
+.company h3 {
+    margin-top: 0;
+    color: #203d67;
+}
+
+.company p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #697586;
+}
+
+.tag {
+    display: inline-block;
+    background: #e7f0fa;
+    color: #2563a6;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.delete {
+    background: #c84444;
+}
+
+.edit {
+    background: #68778b;
+}
+
+.panel {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin: 25px 0;
+}
+
+.form {
+    display: grid;
+    gap: 12px;
+    max-width: 550px;
+}
+
+.form button {
+    width: fit-content;
+}
+
+.auth {
+    max-width: 430px;
+    margin: 70px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #00000012;
+}
+
+.auth h2 {
+    margin-top: 0;
+}
+
+.auth form {
+    display: grid;
+    gap: 13px;
+}
+
+.auth p {
+    color: #697586;
+}
+
+.message {
+    padding: 12px;
+    background: #e7f0fa;
+    border-radius: 7px;
+    margin: 15px 0;
+}
+
+footer {
+    background: #172b4d;
+    color: white;
+    padding: 25px;
+    text-align: center;
+    margin-top: 60px;
+}
+
+@media(max-width: 600px) {
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h2 {
+        font-size: 23px;
+    }
+
+    header {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+const API = 'http://localhost:3000/api';
+
+const { useState, useEffect } = React;
+
+function App() {
+
+    const [user, setUser] = useState(null);
+    const [token, setToken] = useState(
+        localStorage.getItem('token')
+    );
+
+    const [companies, setCompanies] = useState([]);
+    const [sectors, setSectors] = useState([]);
+
+    const [search, setSearch] = useState('');
+    const [filter, setFilter] = useState('');
+
+    const [page, setPage] = useState('home');
+    const [authMode, setAuthMode] = useState('login');
+
+    const [message, setMessage] = useState('');
+
+    const [name, setName] = useState('');
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+
+    const [companyName, setCompanyName] = useState('');
+    const [description, setDescription] = useState('');
+    const [address, setAddress] = useState('');
+    const [sectorId, setSectorId] = useState('');
+
+    const [editId, setEditId] = useState(null);
+
+    async function request(url, options = {}) {
+
+        const headers = {
+            'Content-Type': 'application/json',
+            ...options.headers
+        };
+
+        if (token) {
+            headers.Authorization = `Bearer ${token}`;
+        }
+
+        const response = await fetch(API + url, {
+            ...options,
+            headers
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || 'Ошибка запроса');
+        }
+
+        return data;
+    }
+
+    async function loadCompanies() {
+        try {
+            const data = await request('/companies');
+            setCompanies(data);
+        } catch (error) {
+            setMessage(error.message);
+        }
+    }
+
+    async function loadSectors() {
+        try {
+            const data = await request('/sectors');
+            setSectors(data);
+        } catch (error) {
+            setMessage(error.message);
+        }
+    }
+
+    async function loadUser() {
+        try {
+            const data = await request('/me');
+            setUser(data);
+        } catch (error) {
+            logout();
+        }
+    }
+
+    useEffect(() => {
+        loadCompanies();
+        loadSectors();
+    }, []);
+
+    useEffect(() => {
+        if (token) {
+            loadUser();
+        } else {
+            setUser(null);
+        }
+    }, [token]);
+
+    async function handleAuth(event) {
+        event.preventDefault();
+        setMessage('');
+
+        try {
+            const url = authMode === 'login'
+                ? '/login'
+                : '/register';
+
+            const body = authMode === 'login'
+                ? { email, password }
+                : { name, email, password };
+
+            const data = await request(url, {
+                method: 'POST',
+                body: JSON.stringify(body)
+            });
+
+            localStorage.setItem('token', data.token);
+            setToken(data.token);
+            setUser(data.user);
+
+            setPassword('');
+            setPage('home');
+            setMessage('Вы успешно вошли в систему');
+
+        } catch (error) {
+            setMessage(error.message);
+        }
+    }
+
+    function logout() {
+        localStorage.removeItem('token');
+        setToken(null);
+        setUser(null);
+        setPage('home');
+        setMessage('Вы вышли из аккаунта');
+    }
+
+    function resetCompanyForm() {
+        setCompanyName('');
+        setDescription('');
+        setAddress('');
+        setSectorId('');
+        setEditId(null);
+    }
+
+    function editCompany(company) {
+        setEditId(company.id);
+        setCompanyName(company.name);
+        setDescription(company.description);
+        setAddress(company.address);
+        setSectorId(String(company.sector_id));
+        setPage('cabinet');
+
+        window.scrollTo(0, 0);
+    }
+
+    async function saveCompany(event) {
+        event.preventDefault();
+        setMessage('');
+
+        const body = {
+            name: companyName,
+            description,
+            address,
+            sector_id: Number(sectorId)
+        };
+
+        try {
+            const url = editId
+                ? `/companies/${editId}`
+                : '/companies';
+
+            await request(url, {
+                method: editId ? 'PUT' : 'POST',
+                body: JSON.stringify(body)
+            });
+
+            setMessage(
+                editId
+                    ? 'Предприятие обновлено'
+                    : 'Предприятие добавлено'
+            );
+
+            resetCompanyForm();
+            await loadCompanies();
+
+        } catch (error) {
+            setMessage(error.message);
+        }
+    }
+
+    async function deleteCompany(id) {
+        if (!confirm('Удалить это предприятие?')) {
+            return;
+        }
+
+        try {
+            await request(`/companies/${id}`, {
+                method: 'DELETE'
+            });
+
+            setMessage('Предприятие удалено');
+            await loadCompanies();
+
+        } catch (error) {
+            setMessage(error.message);
+        }
+    }
+
+    const filteredCompanies = companies.filter(company => {
+
+        const matchesSearch =
+            company.name.toLowerCase().includes(search.toLowerCase()) ||
+            company.description.toLowerCase().includes(search.toLowerCase());
+
+        const matchesSector =
+            !filter || String(company.sector_id) === filter;
+
+        return matchesSearch && matchesSector;
+    });
+
+    const sectorIcons = [
+        '🚢', '🏭', '⚡', '🥫',
+        '🚆', '🛒', '💻', '💊'
+    ];
+
+    if (page === 'auth') {
+        return (
+            <div className="auth">
+
+                <h2>
+                    {authMode === 'login'
+                        ? 'Вход в аккаунт'
+                        : 'Регистрация'}
+                </h2>
+
+                {message && (
+                    <div className="message">{message}</div>
+                )}
+
+                <form onSubmit={handleAuth}>
+
+                    {authMode === 'register' && (
+                        <input
+                            placeholder="Ваше имя"
+                            value={name}
+                            onChange={e => setName(e.target.value)}
+                            required
+                        />
+                    )}
+
+                    <input
+                        type="email"
+                        placeholder="Электронная почта"
+                        value={email}
+                        onChange={e => setEmail(e.target.value)}
+                        required
+                    />
+
+                    <input
+                        type="password"
+                        placeholder="Пароль (минимум 6 символов)"
+                        value={password}
+                        onChange={e => setPassword(e.target.value)}
+                        minLength="6"
+                        required
+                    />
+
+                    <button type="submit">
+                        {authMode === 'login'
+                            ? 'Войти'
+                            : 'Создать аккаунт'}
+                    </button>
+
+                </form>
+
+                <p>
+                    {authMode === 'login'
+                        ? 'Нет аккаунта?'
+                        : 'Уже есть аккаунт?'}
+                </p>
+
+                <button
+                    onClick={() => {
+                        setAuthMode(
+                            authMode === 'login'
+                                ? 'register'
+                                : 'login'
+                        );
+                        setMessage('');
+                    }}
+                >
+                    {authMode === 'login'
+                        ? 'Зарегистрироваться'
+                        : 'Войти'}
+                </button>
+
+                <br/><br/>
+
+                <button onClick={() => setPage('home')}>
+                    Вернуться на главную
+                </button>
+
+            </div>
+        );
+    }
+
+    return (
+        <>
+
+            <header>
+
+                <h1>🏙 Экономика Санкт-Петербурга</h1>
+
+                <div>
+                    {user ? (
+                        <>
+                            <button onClick={() => setPage('cabinet')}>
+                                Личный кабинет
+                            </button>
+
+                            <button
+                                onClick={logout}
+                                style={{marginLeft: 8}}
+                            >
+                                Выйти
+                            </button>
+                        </>
+                    ) : (
+                        <button onClick={() => {
+                            setAuthMode('login');
+                            setPage('auth');
+                        }}>
+                            Войти
+                        </button>
+                    )}
+                </div>
+
+            </header>
+
+            <main>
+
+                {message && (
+                    <div className="message">
+                        {message}
+                    </div>
+                )}
+
+                {page === 'cabinet' ? (
+
+                    <div className="panel">
+
+                        <h2>Личный кабинет</h2>
+
+                        {user && (
+                            <p>
+                                Пользователь: <b>{user.name}</b>
+                                <br/>
+                                Почта: {user.email}
+                            </p>
+                        )}
+
+                        <h3>
+                            {editId
+                                ? 'Редактирование предприятия'
+                                : 'Добавление предприятия'}
+                        </h3>
+
+                        <form className="form" onSubmit={saveCompany}>
+
+                            <input
+                                placeholder="Название предприятия"
+                                value={companyName}
+                                onChange={e => setCompanyName(e.target.value)}
+                                required
+                            />
+
+                            <textarea
+                                placeholder="Описание деятельности"
+                                value={description}
+                                onChange={e => setDescription(e.target.value)}
+                                rows="3"
+                                required
+                            />
+
+                            <input
+                                placeholder="Адрес предприятия"
+                                value={address}
+                                onChange={e => setAddress(e.target.value)}
+                                required
+                            />
+
+                            <select
+                                value={sectorId}
+                                onChange={e => setSectorId(e.target.value)}
+                                required
+                            >
+                                <option value="">
+                                    Выберите отрасль
+                                </option>
+
+                                {sectors.map(sector => (
+                                    <option
+                                        key={sector.id}
+                                        value={sector.id}
+                                    >
+                                        {sector.name}
+                                    </option>
+                                ))}
+                            </select>
+
+                            <button type="submit">
+                                {editId ? 'Сохранить изменения' : 'Добавить предприятие'}
+                            </button>
+
+                            {editId && (
+                                <button
+                                    type="button"
+                                    className="edit"
+                                    onClick={resetCompanyForm}
+                                >
+                                    Отменить редактирование
+                                </button>
+                            )}
+
+                        </form>
+
+                        <h3>Управление предприятиями</h3>
+
+                        <div className="companies">
+
+                            {companies.map(company => (
+
+                                <div className="company" key={company.id}>
+
+                                    <h3>{company.name}</h3>
+
+                                    <span className="tag">
+                                        {company.sector}
+                                    </span>
+
+                                    <p>{company.description}</p>
+
+                                    <p>Адрес: {company.address}</p>
+
+                                    <div className="actions">
+
+                                        <button
+                                            className="edit"
+                                            onClick={() => editCompany(company)}
+                                        >
+                                            Изменить
+                                        </button>
+
+                                        <button
+                                            className="delete"
+                                            onClick={() => deleteCompany(company.id)}
+                                        >
+                                            Удалить
+                                        </button>
+
+                                    </div>
+
+                                </div>
+
+                            ))}
+
+                        </div>
+
+                        <br/>
+
+                        <button onClick={() => setPage('home')}>
+                            На главную
+                        </button>
+
+                    </div>
+
+                ) : (
+
+                    <>
+
+                        <section className="hero">
+
+                            <h2>
+                                Экономическая карта Санкт-Петербурга
+                            </h2>
+
+                            <p>
+                                Санкт-Петербург — один из крупнейших
+                                промышленных, транспортных, научных
+                                и торговых центров России.
+                                Экономика города развивается благодаря
+                                промышленным предприятиям, торговле,
+                                логистике, IT и туризму.
+                            </p>
+
+                            <button
+                                onClick={() => {
+                                    document.getElementById('companies')
+                                        .scrollIntoView({
+                                            behavior: 'smooth'
+                                        });
+                                }}
+                            >
+                                Изучить предприятия
+                            </button>
+
+                        </section>
+
+                        <section className="stats">
+
+                            <div className="stat">
+                                <strong>{sectors.length}</strong>
+                                Основных отраслей в каталоге
+                            </div>
+
+                            <div className="stat">
+                                <strong>{companies.length}</strong>
+                                Предприятий в базе
+                            </div>
+
+                            <div className="stat">
+                                <strong>850+</strong>
+                                Крупных и средних промышленных предприятий
+                            </div>
+
+                        </section>
+
+                        <h2 className="section-title">
+                            Основные отрасли экономики
+                        </h2>
+
+                        <div className="sectors">
+
+                            {sectors.map((sector, index) => (
+
+                                <div className="sector" key={sector.id}>
+
+                                    <h3>
+                                        {sectorIcons[index % sectorIcons.length]}
+                                        {' '}{sector.name}
+                                    </h3>
+
+                                    <p>{sector.description}</p>
+
+                                    <button
+                                        onClick={() => {
+                                            setFilter(String(sector.id));
+                                            document.getElementById('companies')
+                                                .scrollIntoView({
+                                                    behavior: 'smooth'
+                                                });
+                                        }}
+                                    >
+                                        Посмотреть предприятия
+                                    </button>
+
+                                </div>
+
+                            ))}
+
+                        </div>
+
+                        <h2 className="section-title" id="companies">
+                            Предприятия Санкт-Петербурга
+                        </h2>
+
+                        <p>
+                            Здесь представлены компании, которые
+                            участвуют в экономической деятельности города.
+                        </p>
+
+                        <div className="toolbar">
+
+                            <input
+                                placeholder="Поиск предприятия..."
+                                value={search}
+                                onChange={e => setSearch(e.target.value)}
+                            />
+
+                            <select
+                                value={filter}
+                                onChange={e => setFilter(e.target.value)}
+                            >
+                                <option value="">Все отрасли</option>
+
+                                {sectors.map(sector => (
+                                    <option
+                                        key={sector.id}
+                                        value={sector.id}
+                                    >
+                                        {sector.name}
+                                    </option>
+                                ))}
+
+                            </select>
+
+                            <button onClick={() => {
+                                setSearch('');
+                                setFilter('');
+                            }}>
+                                Сбросить
+                            </button>
+
+                        </div>
+
+                        <div className="companies">
+
+                            {filteredCompanies.map(company => (
+
+                                <div className="company" key={company.id}>
+
+                                    <h3>{company.name}</h3>
+
+                                    <span className="tag">
+                                        {company.sector}
+                                    </span>
+
+                                    <p>{company.description}</p>
+
+                                    <p>
+                                        <b>Адрес:</b> {company.address}
+                                    </p>
+
+                                </div>
+
+                            ))}
+
+                            {filteredCompanies.length === 0 && (
+                                <p>Предприятия не найдены.</p>
+                            )}
+
+                        </div>
+
+                    </>
+
+                )}
+
+            </main>
+
+            <footer>
+                Экономическая карта Санкт-Петербурга
+                <br/>
+                Учебный проект | React, Node.js, Express, PostgreSQL
+            </footer>
+
+        </>
+    );
+}
+
+ReactDOM.createRoot(
+    document.getElementById('root')
+).render(<App />);
+
+</script>
+
+</body>
+</html>
